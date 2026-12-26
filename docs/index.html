@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giám sát cháy rừng bằng drone</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>🔥 Giám sát cháy rừng</h1>
+      <p id="subtitle">Đang kết nối…</p>
+    </div>
+    <div class="header-right">
+      <span id="connection" class="badge">Đang kết nối</span>
+      <button id="soundBtn" type="button" aria-pressed="false">🔇 Bật âm báo</button>
+    </div>
+  </header>
+
+  <!-- Thông báo lớn khi có cảnh báo mới -->
+  <div id="banner" role="alert" hidden></div>
+
+  <main>
+    <!-- Thẻ thông số drone -->
+    <section class="stats" aria-label="Thông số drone">
+      <div class="card"><span>Pin</span><strong id="battery">–</strong>
+        <div class="bar"><div id="batteryBar"></div></div></div>
+      <div class="card"><span>Thời gian bay còn lại</span><strong id="flightTime">–</strong></div>
+      <div class="card"><span>Độ cao</span><strong id="altitude">–</strong></div>
+      <div class="card"><span>Tốc độ</span><strong id="speed">–</strong></div>
+      <div class="card"><span>Vị trí hiện tại</span><strong id="position" class="coord">–</strong></div>
+      <div class="card"><span>Điểm cất cánh</span><strong id="home" class="coord">–</strong></div>
+    </section>
+
+    <!-- Bản đồ -->
+    <section class="panel map-panel">
+      <div class="panel-head">
+        <h2>Bản đồ bay</h2>
+        <label><input type="checkbox" id="follow" checked> Bám theo drone</label>
+      </div>
+      <div id="map"></div>
+      <p class="legend">🚁 Drone &nbsp; 🏠 Điểm cất cánh &nbsp;
+        <i class="dot warning"></i> Cảnh báo &nbsp; <i class="dot critical"></i> Nguy hiểm</p>
+    </section>
+
+    <!-- Bản đồ nhiệt -->
+    <section class="panel">
+      <div class="panel-head"><h2>Bản đồ nhiệt</h2><strong id="maxTemp">–</strong></div>
+      <canvas id="heatmap" width="640" height="480" role="img" aria-label="Ảnh từ cảm biến nhiệt"></canvas>
+      <div class="scale"><span>20°C</span><div></div><span>150°C+</span></div>
+      <p id="thermalInfo" class="muted">Chưa có dữ liệu nhiệt</p>
+    </section>
+
+    <!-- Danh sách cảnh báo -->
+    <section class="panel">
+      <div class="panel-head"><h2>Cảnh báo</h2><span id="alertCount" class="badge">0</span></div>
+      <ul id="alerts"><li class="muted">Chưa có cảnh báo</li></ul>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
